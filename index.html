@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="dark">
-<head>
+<head><!--Aqui se carga bootstrap, la hoja de estilos y el script comun.js  -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inicio · Fórmula 1</title>
@@ -13,10 +13,10 @@
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script defer src="comun.js"></script>
 </head>
-<body data-pagina="inicio">
-<div id="nav"></div>
+<body data-pagina="inicio"> <!-- Esto marca el siguiente codigo que esta en comun.js como el menu al entrar a la pagina-->
+<div id="nav"></div> <!-- hace que no se repita el menu en cada una de las paginas enlazadas -->
 
-<section id="inicio" class="hero">
+<section id="inicio" class="hero"> <!-- Esta es la portada-->
     <div class="hero-fondo" aria-hidden="true"></div>
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="container hero-contenido">
@@ -280,14 +280,15 @@
         </div>
     </div>
 </main>
+<!--Pie de pagina -->
 <footer class="footer">
-<div class="footer-container">
-    <div class="footer-col logo-col">
+<div class="footer-container"> <!-- Engloba toda la informacion del footer en un solo contenedor para modificar mas facilmente-->
+    <div class="footer-col logo-col"> <!--crea una columna que contiene una imagen, los detalles de esta columna estan en css-->
         <h2 class="logo">Patrocinadores</h2>
         <img src="Logo_Umsa.png">
     </div>
 
-    <div class="footer-col">
+    <div class="footer-col"> 
         <ul>
         <li><a href="integrantes.html">Quienes Somos</a></li>
         <li><a href="circuitos.html">Servicios</a></li>
@@ -305,7 +306,7 @@
         </ul>
     </div>
 
-    <div class="footer-col">
+    <div class="footer-col"> <!--clasico despliegue de informacion usando una lista desordenada-->
         <ul>
             <li class="title">Información</li>
             <li><a href="#">Política de cookies</a></li>
@@ -314,16 +315,16 @@
         </ul>
     </div>
 
-    <div class="footer-col">
+    <div class="footer-col"> <!--redes sociales hipoteticas enlazadas a videos de youtube-->
         <p class="title">Síguenos</p>
         <div class="social">
-            <a href="https://www.youtube.com/watch?v=wTrRPJ6qerY"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.youtube.com/watch?v=wTrRPJ6qerY"><i class="bi bi-facebook"></i></a><!--bi es la forma de usar simbolos de bootstrap-->
             <a href="https://www.youtube.com/watch?v=ywthKNqI7uI"><i class="bi bi-linkedin"></i></a>
             <a href="https://www.youtube.com/watch?v=oi4PsRtPvwc"><i class="bi bi-instagram"></i></a>
         </div>
     </div>
 </div>
-<div class="footer-bottom">
+<div class="footer-bottom"> <!--Ultimo mensaje que muestra el nombre de la "empresa"-->
     <p>© 2026 - 2026 Tifosis4krealnofake - Privacidad - Información Legal</p>
 </div>
 </footer>

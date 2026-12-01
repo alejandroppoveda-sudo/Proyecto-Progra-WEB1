@@ -603,105 +603,80 @@ main h1.titulo-seccion{ font-size:2.4rem; }
 .saludo p {
     color: #ffffff !important;
 }
-.footer-container {
+.footer-container { /*aque se especifica usar un mode de rejilla para el contenedor del footer*/
     display: grid;
-    grid-template-columns: 1.3fr 1fr 1.3fr 1fr 0.8fr;
-    gap: 30px;
-    align-items: start;
+    grid-template-columns: 1.3fr 1fr 1.3fr 1fr 0.8fr; /*aqui se divide el contenedor en 5 columnas*/
+    /*se divide en 5 columans de aproximadamanete 540 pixeles(el total de las fracciones 1.3+1+...5.4*100) y al colocar 1.3 o 0.8 se dice que se esta usando 1.3*100=130 pixeles en esa columna del total de 540*/
+    gap: 30px; /* espacio entre columnas*/
+    max-width: 1200px; /* pone un maximo de tamaño al footer*/
+    margin: 0 auto; /* centrea el footer*/
+    align-items: start; /* coloca las columnas pegadas hacia arriba */
 }
-.footer-container {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr 1.3fr 1fr 0.8fr;
-    gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
-    align-items: start;
-}
-.footer-col {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+.footer-col { /*el estilo de todas las columans en el footer*/
+    display: flex; /*hace que los elementos esten en un flexbos para colocarlos como cajas*/
+    flex-direction: column;/*coloca los elementos en columnas uno debajo de otro*/
+    align-items: flex-start; /* coloca todo a ala izquierda*/
 }
 .footer-col ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+    list-style: none;/*quita el icono de punto para la lista desordenada*/
+    padding: 0; /*quita el espacio del navegador del padding*/
+    margin: 0; /*quita el espacio del margen del navegador*/
 }
 
 .footer-col li {
-    margin-bottom: 6px;
+    margin-bottom: 6px; /*separa los elementos por 6px*/
 }
-.footer-col a {
+.footer-col a { /*da color a los elementos que son un link dentro de la clase footer-col y ya que son links quita ese subrayado caracteristico*/
     color: #c8d9e2;
-    text-decoration: none;
+    text-decoration: none; 
 }
-.footer-col a:hover {
+.footer-col a:hover { /*cuando se tiene el mouse por encima de un link dentro de la calse footer-col el color que toma el link es de blanco y con subrayado*/
     color: #fff;
     text-decoration: underline;
 }
-.footer-col .title {
+.footer-col .title {/*a los titulos dentro de footer-col les da un color blanco, negrilla y una separacion de 10px abajo*/
     color: #fff;
     margin-bottom: 10px;
     font-weight: bold;
 }
-.logo-col .logo {
+.logo-col .logo {/*altera el titulo de la columna con el logo dandole color blanco un tamaño de letra de 18px y una separacion por debajo del texto de 10px*/
     color: #fff;
     font-size: 18px;
     margin: 0 0 10px 0;
 }
-.logo-col img {
+.logo-col img {/*altera las propiedades de la imagen dandole un ancho de 110px fijo, una altura que abarque el espacio de la columna en donde se encuentra y con display:block; lo muestra como un bloque*/
     width: 110px;
     height: auto;
     display: block;
 }
-.spacer {
+.spacer {/*empuja el email 12px hacia abajo*/
     margin-top: 12px;
 }
-.social {
+.social {/* todos los datos en la columna de social los coloca en un flexbox con separacion de 10px cada uno y los empuja hacia abajo 5px*/
     display: flex;
     gap: 10px;
     margin-top: 5px;
 }
-.social a {
+.social a { /*los links en social que son iconos, los engloba en un circulo usando width, heigth y border radious centrea el icono al medio del circulo creado les da un color azulado y altera el tamaño del icono con font-size*/
     width: 28px;
     height: 28px;
     background: #fff;
-    color: #134765 !important;
+    color: #134765;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 14px;  
 }
-.footer-bottom {
+.footer-bottom { /*el ultimo mensaje que muestra el nombre de la "empresa" se lo pone al centro de la pagina separado del footer por 40px y le da una opacidad para que no se vea mucho*/
     text-align: center;
     margin-top: 40px;
     font-size: 11px;
     opacity: 0.7;
 }
-.logo-col {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 8px;
-    text-align: left;     
-}
-.logo-col .logo {
-    margin: 0;
-    padding: 0;
-    line-height: 1.2;
-    font-size: 18px;
-    color: #fff;
-}
-.logo-col img {
-    width: 110px;
-    height: auto;
-    display: block;
-    margin: 0;
-    object-fit: contain;  
-}
-.avatar {
+.avatar {/*esto es para la pagina de integrantes*/
+    /*esto altera el div en donde se encuentra la imagen que esta dentro de la tarjeta en el codigo de integrantes.html*/
+    /*crea un circulo con las dimenciones dadas por width height y border-radius, hace que si la imagen sobrepasa el espacio del circulo por si acaso corte lo que sobre, la coloca en un flexbox para luego centrarla con margin coloca el circulo 10px mas abajo y lo centra*/
     width: 80px;
     height: 80px;
     border-radius: 50%;
@@ -710,10 +685,10 @@ main h1.titulo-seccion{ font-size:2.4rem; }
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #eee;
+    background: #000000;
 }
 
-.avatar img {
+.avatar img { /*da a la imagen colocada en el circulo la propiedad object fit que hace que la imagen no se deforme y llene el espacio del circulo a totalidad*/
     width: 100%;
     height: 100%;
     object-fit: cover;

@@ -14,20 +14,21 @@
 <script defer src="comun.js"></script>
 </head>
 <body data-pagina="integrantes">
-<div id="nav"></div>
-<main class="container my-5">
-    <h1 class="text-center mb-2">Integrantes</h1>
-    <p class="text-center text-secondary mb-4">Las personas detrás del proyecto.</p>
-    <div class="row g-4 justify-content-center">
-        <div class="col-12 col-md-6 col-lg-4" id="ale">
-            <div class="card h-100 text-center p-3">
-                <div class="avatar"><img src="ale.jpg" alt="chefcito"></div>
-                <h2 class="card-title">Ale</h2>
-                <span class="badge bg-success mb-2">Jefe de cocina</span>
+<div id="nav"></div> <!--Coloca el menu de navegacion localizado en comun.js sin necesidad de repetir cada vez el codigo-->
+<main class="container my-5"> <!--hace la diferenciacion de la parte principal de la pagina usando nomenclatura de html5 y colocando el margen inferior y superior del contenedor separado del menu y el footer de esta pagina-->
+    <h1 class="text-center mb-2">Integrantes</h1> <!--centrea el titulo y lo separa de las tarjetas con la informacion de los integrantes-->
+    <p class="text-center text-secondary mb-4">Las personas detrás del proyecto.</p> <!--un pequeño texto de introduccion usando las propiedades de bootstrap (text-secundary hace que sea un texto opaco)-->
+    <div class="row g-4 justify-content-center"> <!--crea las columnas para las tarjetas y las alinea en el centro usando row se crean las estandar 12 columnas. se separan cada columna por un espacio de 4-->
+        <div class="col-12 col-md-6 col-lg-4" id="ale"> <!--con col-12 se determina el tamaño que las columnas tienen cuando se abre en celulares y es todo su ancho, con col 6 se da que para tables las columnas ocupan la mitad del tamaño y con col-lg-4 se determina que en computadora se usa un tercio-->
+            <div class="card h-100 text-center p-3"> <!--se crean tarjetas usando bootsraps con una altura del 100% osea ninguna sea mas pequeña que la otra-->
+                <div class="avatar"><img src="ale.jpg" alt="chefcito"></div><!--se coloca la imagen en un div sujeto a la clase avatar en css-->
+                <h2 class="card-title">Ale</h2> <!--se coloca el titulo de la carta con bootstrap-->
+                <span class="badge bg-success mb-2">Jefe de cocina</span> <!--se usa un estilo de insignias como un espacio para albergar los detalles del texto si bien en el codigo se muestra que debe ser de color verde, con el archivo comun.js se cambia de color segun el color seleccionado al entrar a la pagina-->
                 <p class="card-text">No sabe nada de formula 1.</p>
                 <small>Frase por radio: AHHHHHHHHH</small>
             </div>
         </div>
+        <!--todo lo anterior se repite para todas las tarjetas ya que se busca que sean uniformes-->
         <div class="col-12 col-md-6 col-lg-4" id="jasmin">
             <div class="card h-100 text-center p-3">
                 <div class="avatar"><img src="#" alt="jasmin"></div>
