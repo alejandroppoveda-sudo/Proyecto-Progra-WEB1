@@ -603,3 +603,119 @@ main h1.titulo-seccion{ font-size:2.4rem; }
 .saludo p {
     color: #ffffff !important;
 }
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.3fr 1fr 0.8fr;
+    gap: 30px;
+    align-items: start;
+}
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.3fr 1fr 0.8fr;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: start;
+}
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col li {
+    margin-bottom: 6px;
+}
+.footer-col a {
+    color: #c8d9e2;
+    text-decoration: none;
+}
+.footer-col a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+.footer-col .title {
+    color: #fff;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+.logo-col .logo {
+    color: #fff;
+    font-size: 18px;
+    margin: 0 0 10px 0;
+}
+.logo-col img {
+    width: 110px;
+    height: auto;
+    display: block;
+}
+.spacer {
+    margin-top: 12px;
+}
+.social {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+.social a {
+    width: 28px;
+    height: 28px;
+    background: #fff;
+    color: #134765 !important;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;  
+}
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 11px;
+    opacity: 0.7;
+}
+.logo-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 8px;
+    text-align: left;     
+}
+.logo-col .logo {
+    margin: 0;
+    padding: 0;
+    line-height: 1.2;
+    font-size: 18px;
+    color: #fff;
+}
+.logo-col img {
+    width: 110px;
+    height: auto;
+    display: block;
+    margin: 0;
+    object-fit: contain;  
+}
+.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 10px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eee;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
