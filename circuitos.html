@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circuitos · Fórmula 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="estilos.css">
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script defer src="circuitos.js"></script>
+<script defer src="comun.js"></script>
+</head>
+<body data-pagina="circuitos">
+<div id="nav"></div>
+<main class="container my-4">
+    <h1 class="mb-1">Circuitos de Fórmula 1</h1>
+    <p class="text-secondary mb-4">Elige un circuito, toca los puntos del mapa y pon a prueba lo que aprendiste.</p>
+
+    <!-- Selector de circuito (lo rellena app.js) -->
+    <div class="btn-group flex-wrap mb-4" id="selectorCircuito" role="group" aria-label="Elegir circuito"></div>
+
+    <!-- Modos: explorar / reto -->
+    <ul class="nav nav-tabs mb-4" id="modos" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#paneExplorar" data-modo="explorar" type="button" role="tab" aria-selected="true"><i class="bi bi-compass" aria-hidden="true"></i> Explorar</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#paneQuiz" data-modo="quiz" type="button" role="tab" aria-selected="false"><i class="bi bi-question-circle" aria-hidden="true"></i> Adivina la zona</button>
+        </li>
+    </ul>
+
+    <div class="row g-4">
+        <!-- Mapa + datos del circuito -->
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-body">
+                    <svg id="mapa" viewBox="0 0 600 400" role="group" aria-label="Mapa del circuito"></svg>
+                    <small class="text-secondary d-block mt-2">Toca un punto numerado (o usa Tab y Enter) para ver su información.</small>
+                </div>
+            </div>
+
+            <div class="accordion mt-4" id="accDatos">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#datosCircuito" aria-expanded="true" aria-controls="datosCircuito">Datos del circuito</button>
+                    </h2>
+                    <div id="datosCircuito" class="accordion-collapse collapse show" data-bs-parent="#accDatos">
+                        <div class="accordion-body">
+                            <div class="row text-center g-2 mb-3">
+                                <div class="col-6"><div class="dato"><strong id="resKm">–</strong><span>km por vuelta</span></div></div>
+                                <div class="col-6"><div class="dato"><strong id="resVueltas">–</strong><span>vueltas en carrera</span></div></div>
+                            </div>
+                            <p class="mb-3" id="resNota"></p>
+                            <div id="apiCargando" class="text-secondary" hidden>
+                                <span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Consultando la API de Fórmula 1…
+                            </div>
+                            <dl class="mb-2" id="apiDatos" hidden>
+                                <dt>Nombre oficial</dt><dd id="apiNombre"></dd>
+                                <dt>Ubicación</dt><dd id="apiLugar"></dd>
+                                <dt>Coordenadas</dt><dd id="apiCoords"></dd>
+                            </dl>
+                            <div class="d-flex flex-wrap gap-2 align-items-center">
+                                <span class="badge" id="apiOrigen"></span>
+                                <a id="apiLink" class="small" target="_blank" rel="noopener" hidden>Ver más en Wikipedia</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Paneles de cada modo -->
+        <div class="col-lg-5">
+            <div class="tab-content">
+
+                <!-- Explorar -->
+                <div class="tab-pane fade show active" id="paneExplorar" role="tabpanel">
+                    <div class="card panel">
+                        <div class="card-body">
+                            <div id="infoVacia" class="text-center text-secondary py-4">
+                                <i class="bi bi-cursor display-5" aria-hidden="true"></i>
+                                <p class="mt-2 mb-0">Selecciona un punto del mapa para ver su ficha.</p>
+                            </div>
+                            <div id="infoPunto" hidden>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge" id="pTipo"></span>
+                                    <small class="text-secondary" id="pNumero"></small>
+                                </div>
+                                <h2 class="h3" id="pNombre"></h2>
+                                <p id="pDato"></p>
+                                <div class="consejo"><i class="bi bi-lightbulb" aria-hidden="true"></i> <span id="pConsejo"></span></div>
+                                <div class="d-flex flex-wrap gap-2 mt-3">
+                                    <button type="button" class="btn btn-f1" id="btnExplorada"></button>
+                                    <button type="button" class="btn btn-outline-light" id="btnSiguiente">Siguiente <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card panel mt-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span>Progreso</span><span id="progTexto">0 / 0</span>
+                            </div>
+                            <div class="progress" role="progressbar" aria-label="Puntos explorados" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progBarra">
+                                <div class="progress-bar" id="progRelleno" style="width:0%"></div>
+                            </div>
+                            <div class="alert alert-success mt-3 mb-0" id="msgCompleto" hidden>
+                                ¡Circuito completo! Prueba ahora la pestaña «Adivina la zona».
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reto -->
+                <div class="tab-pane fade" id="paneQuiz" role="tabpanel">
+                    <div class="card panel">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h2 class="h3 mb-0">Adivina la zona</h2>
+                                <span class="badge" id="qMarcador">0 / 0</span>
+                            </div>
+                            <p id="qPregunta" class="mb-3"></p>
+                            <div class="d-grid gap-2" id="qOpciones"></div>
+                            <div class="alert mt-3 mb-0" id="qFeedback" role="status" hidden></div>
+                            <button type="button" class="btn btn-f1 mt-3" id="qSiguiente" hidden>Siguiente</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+<div id="pie"></div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autos · Fórmula 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="estilos.css">
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script defer src="comun.js"></script>
+</head>
+<body data-pagina="autos">
+<div id="nav"></div>
+<main>
+<section id="autos" class="container my-5">
+    <h1 class="titulo-seccion mb-4">Modelos legendarios</h1>
+    <div id="carouselAutos" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselAutos" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Lotus 72"></button>
+            <button type="button" data-bs-target="#carouselAutos" data-bs-slide-to="1" aria-label="Ferrari 312T"></button>
+            <button type="button" data-bs-target="#carouselAutos" data-bs-slide-to="2" aria-label="McLaren MP4/4"></button>
+            <button type="button" data-bs-target="#carouselAutos" data-bs-slide-to="3" aria-label="Williams FW14B"></button>
+            <button type="button" data-bs-target="#carouselAutos" data-bs-slide-to="4" aria-label="Ferrari F2004"></button>
+            <button type="button" data-bs-target="#carouselAutos" data-bs-slide-to="5" aria-label="Brawn BGP 001"></button>
+            <button type="button" data-bs-target="#carouselAutos" data-bs-slide-to="6" aria-label="Mercedes W11"></button>
+            <button type="button" data-bs-target="#carouselAutos" data-bs-slide-to="7" aria-label="Red Bull RB19"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <!-- Cambia el src por la foto del auto -->
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/75/1971_Emerson_Fittipaldi%2C_Lotus_72_%28kl%29.JPG?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"  class="d-block" alt="Lotus 72 (1970)">
+                <div class="carousel-caption">
+                    <h3>Lotus 72 (1970)</h3>
+                    <p>Pionero con radiadores laterales y silueta de cuña. Con Emerson Fittipaldi ganó el título de pilotos de 1972.</p>
+                    <div class="telemetria"><small>Victorias en 1972: 5 de 12</small>
+                        <div class="progress" role="progressbar" aria-label="Porcentaje de victorias" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:42%"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <!-- Cambia el src por la foto del auto -->
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Ferrari_312T_1975.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original" class="d-block" alt="Ferrari 312T (1975)">
+                <div class="carousel-caption">
+                    <h3>Ferrari 312T (1975)</h3>
+                    <p>La «T» es de transversal: su caja de cambios iba cruzada. Con Niki Lauda ganó el título de pilotos de 1975.</p>
+                    <div class="telemetria"><small>Victorias en 1975: 6 de 14</small>
+                        <div class="progress" role="progressbar" aria-label="Porcentaje de victorias" aria-valuenow="43" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:43%"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <!-- Cambia el src por la foto del auto -->
+                <img src="https://placehold.co/1200x480/1D1D23/FFFFFF?text=McLaren+MP4/4" class="d-block" alt="McLaren MP4/4 (1988)">
+                <div class="carousel-caption">
+                    <h3>McLaren MP4/4 (1988)</h3>
+                    <p>Motor Honda V6 turbo. Senna y Prost ganaron 15 de las 16 carreras del año.</p>
+                    <div class="telemetria"><small>Victorias: 15 de 16</small>
+                        <div class="progress" role="progressbar" aria-label="Porcentaje de victorias" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:94%"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <!-- Cambia el src por la foto del auto -->
+                <img src="https://placehold.co/1200x480/1D1D23/FFFFFF?text=Williams+FW14B" class="d-block" alt="Williams FW14B (1992)">
+                <div class="carousel-caption">
+                    <h3>Williams FW14B (1992)</h3>
+                    <p>Con suspensión activa, Nigel Mansell ganó el título con cinco carreras de margen.</p>
+                    <div class="telemetria"><small>Victorias: 10 de 16</small>
+                        <div class="progress" role="progressbar" aria-label="Porcentaje de victorias" aria-valuenow="63" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:63%"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <!-- Cambia el src por la foto del auto -->
+                <img src="https://placehold.co/1200x480/1D1D23/FFFFFF?text=Ferrari+F2004" class="d-block" alt="Ferrari F2004 (2004)">
+                <div class="carousel-caption">
+                    <h3>Ferrari F2004 (2004)</h3>
+                    <p>Motor V10 de 3.0 litros. Con Michael Schumacher ganó 15 de las 18 carreras de la temporada.</p>
+                    <div class="telemetria"><small>Victorias: 15 de 18</small>
+                        <div class="progress" role="progressbar" aria-label="Porcentaje de victorias" aria-valuenow="83" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:83%"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <!-- Cambia el src por la foto del auto -->
+                <img src="https://placehold.co/1200x480/1D1D23/FFFFFF?text=Brawn+BGP+001" class="d-block" alt="Brawn BGP 001 (2009)">
+                <div class="carousel-caption">
+                    <h3>Brawn BGP 001 (2009)</h3>
+                    <p>Una sola temporada y doble corona: pilotos con Jenson Button y constructores. Nació de los restos del equipo Honda.</p>
+                    <div class="telemetria"><small>Victorias: 8 de 17</small>
+                        <div class="progress" role="progressbar" aria-label="Porcentaje de victorias" aria-valuenow="47" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:47%"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <!-- Cambia el src por la foto del auto -->
+                <img src="https://placehold.co/1200x480/1D1D23/FFFFFF?text=Mercedes+W11" class="d-block" alt="Mercedes W11 (2020)">
+                <div class="carousel-caption">
+                    <h3>Mercedes W11 (2020)</h3>
+                    <p>Dominó una temporada recortada por la pandemia: Hamilton igualó los 7 títulos de Schumacher.</p>
+                    <div class="telemetria"><small>Victorias: 13 de 17</small>
+                        <div class="progress" role="progressbar" aria-label="Porcentaje de victorias" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:76%"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <!-- Cambia el src por la foto del auto -->
+                <img src="https://placehold.co/1200x480/1D1D23/FFFFFF?text=Red+Bull+RB19" class="d-block" alt="Red Bull RB19 (2023)">
+                <div class="carousel-caption">
+                    <h3>Red Bull RB19 (2023)</h3>
+                    <p>El auto más dominante de la historia: Verstappen ganó 19 carreras y Pérez 2.</p>
+                    <div class="telemetria"><small>Victorias: 21 de 22</small>
+                        <div class="progress" role="progressbar" aria-label="Porcentaje de victorias" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:95%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselAutos" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Anterior</span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselAutos" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Siguiente</span></button>
+    </div>
+</section>
+</main>
+<div id="pie"></div>
+</body>
+</html>

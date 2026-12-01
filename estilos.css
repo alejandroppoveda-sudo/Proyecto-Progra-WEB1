@@ -1,0 +1,605 @@
+/* ===== Tokens ===== */
+:root{
+    --asfalto:#0E0E11;
+    --carbono:#17171C;
+    --carbono-2:#1F1F25;
+    --accent-color:#E10600;      /* cambia según la escudería elegida */
+    --accent-contrast:#FFFFFF;   /* color de texto sobre el acento */
+    --rojo:var(--accent-color);
+    --luz-roja:#E10600;          /* las luces de salida siempre son rojas */
+        --blanco:#FFFFFF;
+    --metal:#A3A7AE;
+    --metal-claro:#D3D6DB;
+    --verde:#3DDC84;
+    --linea:#2C2C33;
+    --oro:#D4AF37;
+    --plata:#C0C5CC;
+    --bronce:#CD7F32;
+    --fuente-titulo:'Barlow Condensed','Arial Narrow',sans-serif;
+    --fuente-texto:'Barlow','Segoe UI',sans-serif;
+    --rosado:#FFB6C1;
+}
+
+/* ===== Base ===== */
+html{ scroll-behavior:smooth; }
+section[id]{ scroll-margin-top:80px; }
+
+body{
+    background:var(--asfalto);
+    color:var(--blanco);
+    font-family:var(--fuente-texto);
+    font-size:1.05rem;
+    line-height:1.6;
+}
+h1,h2,h3,h4,h5,.navbar-brand,.display-4{
+    font-family:var(--fuente-titulo);
+    font-weight:700;
+    letter-spacing:.01em;
+}
+h2{ font-size:2.4rem; }
+.text-secondary{ color:var(--metal) !important; }
+:focus-visible{ outline:3px solid var(--blanco); outline-offset:3px; }
+
+/* ===== Navbar ===== */
+.navbar{
+    background:var(--asfalto);
+    border-bottom:3px solid var(--rojo);
+}
+.navbar-brand{ font-size:1.7rem; font-weight:800; }
+.navbar .nav-link{ color:var(--metal-claro); font-weight:500; }
+.navbar .nav-link:hover,
+.navbar .nav-link:focus{ color:var(--blanco); }
+.dropdown-menu-dark{ background:var(--carbono); border:1px solid var(--linea); }
+.dropdown-menu-dark .dropdown-item{ color:var(--metal-claro); }
+.dropdown-menu-dark .dropdown-item:hover{ background:var(--rojo); color:var(--blanco); }
+
+/* ===== Hero ===== */
+.hero{
+    padding:80px 0 70px;
+    background:linear-gradient(115deg,var(--carbono) 0 74%,var(--rojo) 74% 75.3%,var(--asfalto) 75.3% 100%);
+    border-bottom:1px solid var(--linea);
+}
+.hero h1{
+    font-size:clamp(3.2rem,8vw,6.5rem);
+    line-height:.9;
+    font-weight:800;
+    text-transform:uppercase;
+    font-style:italic;
+    margin-bottom:1rem;
+}
+.hero .lead{ color:var(--metal-claro); max-width:34ch; }
+.btn-f1{
+    background:var(--rojo);
+    border:0;
+    color:var(--accent-contrast);
+    font-family:var(--fuente-titulo);
+    font-size:1.3rem;
+    font-weight:700;
+    padding:.55rem 2rem;
+    border-radius:2px;
+    clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);
+}
+.btn-f1:hover,.btn-f1:focus{ background:var(--blanco); color:var(--asfalto); }
+
+/* Semáforo de salida (hero y juego) */
+.semaforo{ display:flex; gap:12px; }
+.luz{
+    width:clamp(34px,7vw,56px);
+    aspect-ratio:1;
+    border-radius:50%;
+    background:#2A0907;
+    border:3px solid #000;
+    box-shadow:inset 0 0 8px rgba(0,0,0,.8);
+    transition:background .08s,box-shadow .08s;
+}
+.luz.on{
+    background:var(--luz-roja);
+    box-shadow:0 0 22px 4px rgba(225,6,0,.75);
+}
+
+/* ===== Carrusel ===== */
+.carousel img{
+    height:480px;
+    width:100%;
+    object-fit:cover;
+    background:var(--carbono);
+}
+.carousel-inner{ border:1px solid var(--linea); }
+.carousel-caption{
+    left:0; right:0; bottom:0;
+    padding:2.5rem 1.5rem 2.8rem;
+    text-align:left;
+    background:linear-gradient(0deg,rgba(11,11,14,.95),rgba(11,11,14,0));
+}
+.carousel-caption h3{ font-size:2.2rem; margin-bottom:.2rem; }
+.carousel-caption p{ color:var(--metal-claro); max-width:60ch; margin-bottom:.8rem; }
+.carousel-indicators button{ background-color:var(--blanco) !important; }
+.carousel-indicators .active{ background-color:var(--rojo) !important; }
+
+/* Barra de telemetría */
+.telemetria{ max-width:420px; }
+.telemetria small{ color:var(--blanco); font-weight:500; }
+.telemetria .progress{
+    height:8px;
+    background:rgba(255,255,255,.2);
+    border-radius:0;
+}
+.telemetria .progress-bar{ background:var(--rojo); }
+
+/* ===== Tarjetas ===== */
+.card{
+    background:var(--carbono);
+    color:var(--blanco);
+    border:1px solid var(--linea);
+    border-radius:2px;
+}
+.card-title{
+    color:var(--blanco);
+    font-size:1.7rem;
+    font-weight:700;
+}
+.card-text{ color:var(--metal-claro); font-size:1rem; }
+.card small{ color:var(--metal); }
+.card-img-top{ height:240px; object-fit:cover; background:var(--carbono-2); }
+.badge.bg-success{
+    background:var(--rojo) !important;
+    font-weight:600;
+    color:var(--accent-contrast);
+    border-radius:2px;
+}
+
+/* ===== Copas (podio) ===== */
+.copa .numero{
+    font-family:var(--fuente-titulo);
+    font-size:5.5rem;
+    font-weight:800;
+    line-height:1;
+    margin:.4rem 0;
+}
+.copa.p1{ border-top-color:var(--oro); }
+.copa.p2{ border-top-color:var(--plata); }
+.copa.p3{ border-top-color:var(--bronce); }
+.copa.p1 .numero{ color:var(--oro); }
+.copa.p2 .numero{ color:var(--plata); }
+.copa.p3 .numero{ color:var(--bronce); }
+.copa .anios{ color:var(--metal); font-size:.95rem; }
+
+/* ===== Mini juego ===== */
+.panel-juego{
+    background:var(--carbono);
+    border:1px solid var(--linea);
+    border-left:4px solid var(--rojo);
+    border-radius:4px;
+    padding:2rem 1.5rem;
+}
+.panel-juego .semaforo{ justify-content:center; margin-bottom:1.5rem; }
+.pad{
+    background:var(--asfalto);
+    border:2px dashed var(--metal);
+    border-radius:4px;
+    padding:2.2rem 1rem;
+    cursor:pointer;
+    user-select:none;
+    touch-action:manipulation;
+}
+.pad:hover{ border-color:var(--blanco); }
+.pad.ya{ background:var(--rojo); color:var(--accent-contrast); border-style:solid; border-color:var(--blanco); }
+.pad.falso{ border-color:var(--rojo); }
+.pad-texto{
+    font-family:var(--fuente-titulo);
+    font-size:clamp(1.6rem,5vw,2.6rem);
+    font-weight:700;
+    margin:0;
+}
+.marcador{
+    font-family:var(--fuente-titulo);
+    font-size:2.2rem;
+    font-weight:700;
+    color:var(--blanco);
+}
+.marcador-etiqueta{ color:var(--metal); font-size:.95rem; }
+
+/* ===== Footer ===== */
+footer{
+    border-top:1px solid var(--linea);
+    color:var(--metal);
+    background:var(--asfalto);
+}
+
+/* ===== Responsive ===== */
+@media (max-width:576px){
+    .carousel img{ height:320px; }
+    .carousel-caption h3{ font-size:1.7rem; }
+    h2{ font-size:2rem; }
+}
+
+/* ===== Acento animado entre escuderías ===== */
+@property --accent-color{
+    syntax:'<color>';
+    inherits:true;
+    initial-value:#E10600;
+}
+:root{ transition:--accent-color .5s ease; }
+
+/* ===== Selector de escudería (modal) ===== */
+.equipos{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+    border:0;
+    padding:0;
+    margin:0 0 1.2rem;
+}
+.equipos legend{
+    float:none;
+    width:auto;
+    font-size:1rem;
+    font-weight:600;
+    color:var(--metal-claro);
+    margin-bottom:.5rem;
+    grid-column:1 / -1;
+}
+.btn-equipo{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--asfalto);
+    border:1px solid var(--linea);
+    border-radius:4px;
+    color:var(--metal-claro);
+    font-weight:600;
+}
+.btn-equipo::before{
+    content:"";
+    width:12px; height:12px;
+    border-radius:50%;
+    background:var(--c);
+}
+.btn-equipo:hover{ color:var(--blanco); border-color:var(--c); }
+.btn-check:checked + .btn-equipo{
+    color:var(--blanco);
+    border-color:var(--c);
+    box-shadow:inset 0 0 0 1px var(--c);
+}
+.btn-check:focus-visible + .btn-equipo{ outline:3px solid var(--blanco); outline-offset:3px; }
+
+.btn-f1:disabled{ background:var(--metal); color:var(--asfalto); opacity:1; }
+
+/* ===== Badge del navbar ===== */
+.perfil-btn{
+    background:transparent;
+    border:1px solid var(--accent-color);
+    color:var(--blanco);
+    border-radius:999px;
+    padding:.25rem .9rem;
+    font-weight:600;
+    font-size:.95rem;
+}
+.perfil-btn:hover,.perfil-btn:focus-visible{ background:var(--accent-color); color:var(--accent-contrast); }
+
+/* ===== Saludo en #inicio ===== */
+.saludo{
+    border-left:4px solid var(--accent-color);
+    padding:.4rem 0 .4rem 1rem;
+    margin-bottom:1.5rem;
+}
+.saludo[hidden]{ display:none; }
+.saludo-texto{
+    font-family:var(--fuente-titulo);
+    font-size:clamp(1.5rem,3.4vw,2.1rem);
+    font-weight:700;
+    line-height:1.15;
+    margin:0;
+    overflow-wrap:anywhere;
+}
+.saludo-sub{ color:var(--metal-claro); margin:.2rem 0 .7rem; }
+@media (prefers-reduced-motion:no-preference){
+    .saludo.entra{ animation:entra .6s ease-out; }
+}
+@keyframes entra{
+    from{ opacity:0; transform:translateX(-24px); }
+    to{ opacity:1; transform:none; }
+}
+
+/* ===== Aviso de radio ===== */
+.radio-banner{
+    position:fixed;
+    top:76px; left:50%;
+    z-index:1050;
+    width:min(92vw,640px);
+    display:flex;
+    gap:.7rem;
+    align-items:flex-start;
+    background:var(--asfalto);
+    border:1px solid var(--linea);
+    border-left:4px solid var(--accent-color);
+    border-radius:6px;
+    padding:.8rem 1rem;
+    box-shadow:0 12px 30px rgba(0,0,0,.6);
+    opacity:0;
+    transform:translate(-50%,-16px);
+    pointer-events:none;
+    transition:opacity .3s,transform .3s;
+}
+.radio-banner.visible{ opacity:1; transform:translate(-50%,0); pointer-events:auto; cursor:pointer; }
+.radio-banner i{ color:var(--accent-color); font-size:1.3rem; }
+@media (prefers-reduced-motion:reduce){ .radio-banner{ transition:none; } }
+
+/* ===== Modal: pase de acceso ===== */
+.modal-backdrop.show{ opacity:.88; }
+.pase-modal{
+    background:var(--carbono);
+    border:1px solid var(--linea);
+    border-top:4px solid var(--accent-color);
+    border-radius:6px;
+}
+.pase-modal .form-control,
+.pase-modal .form-select{
+    background-color:var(--asfalto);
+    border:1px solid var(--linea);
+    border-radius:4px;
+    color:var(--blanco);
+}
+.pase-modal .form-control:focus,
+.pase-modal .form-select:focus{
+    border-color:var(--accent-color);
+    box-shadow:0 0 0 .2rem color-mix(in srgb,var(--accent-color) 35%,transparent);
+}
+.pase-modal .form-label{ color:var(--metal-claro); font-weight:600; }
+.pase-modal .equipos legend{ font-size:1rem; }
+
+/* ===== Credencial ===== */
+.credencial{
+    --c:var(--accent-color);
+    --cc:var(--accent-contrast);
+    position:relative;
+    max-width:300px;
+    margin:0 auto;
+    padding-bottom:1.2rem;
+    text-align:center;
+    background:linear-gradient(160deg,var(--carbono-2),var(--asfalto));
+    border:1px solid var(--linea);
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,.5);
+}
+.cred-banda{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    height:46px;
+    padding:0 14px;
+    background:var(--c);
+    color:var(--cc);
+    font-family:var(--fuente-titulo);
+    font-size:1.1rem;
+    font-weight:700;
+}
+.cred-foto{
+    width:90px; height:90px;
+    margin:1.1rem auto .4rem;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:50%;
+    border:3px solid var(--c);
+    background:var(--asfalto);
+    color:var(--metal);
+    font-size:3rem;
+}
+.cred-numero{
+    font-family:var(--fuente-titulo);
+    font-size:4rem;
+    font-weight:800;
+    line-height:1;
+    color:var(--c);
+}
+.cred-nombre{
+    font-family:var(--fuente-titulo);
+    font-size:1.9rem;
+    font-weight:700;
+    padding:0 .8rem;
+    overflow-wrap:anywhere;
+}
+.cred-rol{ color:var(--metal-claro); }
+.cred-equipo{ font-weight:600; }
+.cred-codigo{
+    height:26px;
+    margin:1rem 1.2rem 0;
+    opacity:.8;
+    background:repeating-linear-gradient(90deg,var(--blanco) 0 2px,transparent 2px 5px,var(--blanco) 5px 6px,transparent 6px 9px);
+}
+
+/* ===== Circuitos (mapa interactivo y reto) ===== */
+/* ===== Selector de circuito ===== */
+.btn-circuito{
+    background:var(--carbono);
+    border:1px solid var(--linea);
+    color:var(--metal-claro);
+    font-family:var(--fuente-titulo);
+    font-size:1.25rem;
+    font-weight:700;
+    padding:.4rem 1.2rem;
+}
+.btn-circuito:hover{ color:var(--blanco); border-color:var(--rojo); }
+.btn-circuito.active{ background:var(--rojo); border-color:var(--rojo); color:var(--blanco); }
+
+/* ===== Pestañas ===== */
+.nav-tabs{ border-bottom:1px solid var(--linea); }
+.nav-tabs .nav-link{ color:var(--metal-claro); font-weight:600; border:0; border-bottom:3px solid transparent; }
+.nav-tabs .nav-link:hover{ color:var(--blanco); }
+.nav-tabs .nav-link.active{ background:transparent; color:var(--blanco); border-bottom-color:var(--rojo); }
+
+/* ===== Tarjetas, botones, badges ===== */
+.card,.accordion-item{
+    background:var(--carbono);
+    border:1px solid var(--linea);
+    border-radius:2px;
+}
+.accordion{ --bs-accordion-bg:var(--carbono); --bs-accordion-btn-bg:var(--carbono); --bs-accordion-active-bg:var(--carbono-2); --bs-accordion-active-color:var(--blanco); --bs-accordion-border-color:var(--linea); }
+.accordion-button{ font-family:var(--fuente-titulo); font-size:1.3rem; font-weight:700; }
+.accordion-button:focus{ box-shadow:none; outline:3px solid var(--blanco); outline-offset:-3px; }
+.consejo{
+    background:var(--asfalto);
+    border-left:3px solid var(--rojo);
+    padding:.7rem 1rem;
+    color:var(--metal-claro);
+}
+.dato{
+    background:var(--asfalto);
+    border:1px solid var(--linea);
+    
+    padding:.6rem;
+}
+.dato strong{ display:block; font-family:var(--fuente-titulo); font-size:2rem; line-height:1.1; }
+.dato span{ color:var(--metal); font-size:.9rem; }
+dt{ color:var(--metal); font-weight:500; font-size:.9rem; }
+dd{ margin-bottom:.6rem; }
+.progress{ background:var(--asfalto); height:10px; border-radius:0; }
+.progress-bar{ background:var(--verde); }
+
+/* ===== Mapa SVG ===== */
+#mapa{
+    display:block;
+    width:100%;
+    height:auto;
+    background:radial-gradient(circle at 50% 45%,var(--carbono-2),var(--asfalto));
+    border-radius:4px;
+}
+.pista-borde{ fill:none; stroke:var(--asfalto); stroke-width:24; stroke-linejoin:round; }
+.pista{ fill:none; stroke:#3A3B45; stroke-width:16; stroke-linejoin:round; }
+.pista-linea{ fill:none; stroke:var(--blanco); stroke-width:1.5; stroke-dasharray:6 8; opacity:.5; stroke-linejoin:round; }
+.meta{ stroke:var(--blanco); stroke-width:5; }
+.meta-texto{ fill:var(--metal-claro); font:600 12px var(--fuente-texto); }
+.etiqueta{
+    fill:var(--blanco);
+    font:700 20px var(--fuente-titulo);
+    paint-order:stroke;
+    stroke:var(--asfalto);
+    stroke-width:5px;
+    pointer-events:none;
+}
+.punto{ cursor:pointer; outline:none; }
+.punto circle{ fill:var(--carbono); stroke:var(--rojo); stroke-width:3; transition:fill .15s; }
+.punto-num{ fill:var(--blanco); font:700 14px var(--fuente-texto); pointer-events:none; }
+.punto:hover circle,
+.punto:focus-visible circle{ fill:var(--rojo); stroke:var(--blanco); }
+.punto.explorado circle{ stroke:var(--verde); }
+.punto.activo circle{ fill:var(--rojo); stroke:var(--blanco); stroke-width:4; }
+.punto.objetivo circle{ fill:var(--rojo); stroke:var(--blanco); transform-box:fill-box; transform-origin:center; }
+@media (prefers-reduced-motion:no-preference){
+    .punto.objetivo circle{ animation:latido 1s ease-in-out infinite; }
+}
+@keyframes latido{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.35); } }
+.modo-quiz .punto:not(.objetivo){ cursor:default; opacity:.55; }
+.modo-quiz .punto:not(.objetivo):hover circle{ fill:var(--carbono); stroke:var(--rojo); }
+
+/* ===== Reto ===== */
+.btn-opcion{
+    background:var(--asfalto);
+    border:1px solid var(--linea);
+    color:var(--blanco);
+    text-align:left;
+    font-weight:600;
+    border-radius:4px;
+}
+.btn-opcion:hover:not(:disabled){ border-color:var(--rojo); }
+.btn-opcion.correcta{ background:#12331F; border-color:var(--verde); color:var(--blanco); opacity:1; }
+.btn-opcion.incorrecta{ background:#3A1210; border-color:var(--rojo); color:var(--blanco); opacity:1; }
+
+
+/* ===== Multipágina ===== */
+main h1{ font-size:2.4rem; }
+main [id]{ scroll-margin-top:80px; }
+.navbar .nav-link.active{ color:var(--blanco); box-shadow:inset 0 -3px 0 var(--rojo); }
+.enlace-card{ color:var(--blanco); padding:1.2rem; transition:transform .15s,border-color .15s; }
+.enlace-card:hover,.enlace-card:focus-visible{ color:var(--blanco); border-top-color:var(--blanco); }
+.enlace-card i{ font-size:2rem; color:var(--rojo); }
+.enlace-card h3{ font-size:1.6rem; margin:.3rem 0; }
+.enlace-card p{ color:var(--metal-claro); margin:0; font-size:1rem; }
+@media (prefers-reduced-motion:no-preference){ .enlace-card:hover{ transform:translateY(-3px); } }
+.avatar{
+    width:96px; height:96px; margin:0 auto 1rem;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:50%; border:3px solid var(--rojo);
+    background:var(--asfalto); color:var(--metal); font-size:3rem;
+}
+.row > :target .card{ border-color:var(--blanco); }
+
+/* ===== Inicio ampliado y escuderías ===== */
+.stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+@media (max-width:576px){ .stats{ grid-template-columns:repeat(2,1fr); } }
+.stat{
+    background:var(--carbono);
+    border:1px solid var(--linea);
+    
+    padding:1rem;
+    text-align:center;
+}
+.stat strong{ display:block; font-family:var(--fuente-titulo); font-size:3.2rem; line-height:1; }
+.stat span{ color:var(--metal-claro); font-size:.95rem; }
+.tabla-campeones{
+    --bs-table-bg:var(--carbono);
+    --bs-table-color:var(--blanco);
+    --bs-table-border-color:var(--linea);
+    --bs-table-striped-bg:var(--carbono-2);
+    --bs-table-striped-color:var(--blanco);
+}
+.tabla-campeones thead th{ font-family:var(--fuente-titulo); font-size:1.15rem; border-bottom:2px solid var(--rojo); }
+.barra-titulo{ margin-bottom:1rem; }
+.barra-titulo .progress{ height:10px; }
+.barra-titulo .progress-bar{ background:var(--rojo); }
+.escuderia{ border-top:3px solid var(--c,var(--rojo)); }
+.escuderia .card-img-top{ height:200px; object-fit:cover; }
+.escuderia dt{ color:var(--metal); font-weight:500; font-size:.9rem; }
+.escuderia dd{ margin-bottom:.4rem; font-size:.95rem; }
+.chip-equipo{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:.4rem 1rem;
+    background:var(--carbono);
+    border:1px solid var(--linea);
+    border-radius:999px;
+    color:var(--blanco);
+    text-decoration:none;
+    font-weight:600;
+}
+.chip-equipo::before{ content:""; width:12px; height:12px; border-radius:50%; background:var(--c); }
+.chip-equipo:hover,.chip-equipo:focus-visible{ border-color:var(--c); color:var(--blanco); }
+
+/* ===== Ajustes de estilo ===== */
+.copa{ border-top:3px solid var(--metal); }
+.marca-logo{ background:#fff; border-radius:4px; padding:2px 8px; line-height:0; display:inline-block; margin-right:1rem; }
+.marca-logo img{ height:42px; width:auto; display:block; }
+.titulo-seccion{
+    font-size:2.2rem;
+    line-height:1.1;
+    padding-left:.8rem;
+    border-left:5px solid var(--rojo);
+}
+main h1.titulo-seccion{ font-size:2.4rem; }
+.subtitulo-seccion{ margin-top:-.4rem; padding-left:1.4rem; }
+@media (max-width:991px){
+    .hero{ background:var(--carbono); }
+}
+.hero-fondo {
+    position: absolute;
+    inset: 0;
+    background-image: url("https://revistaperfiles.com/wp-content/uploads/2026/03/El-Gran-Premio-de-Espana-de-Formula-1-se-propone-ser-accesible-e-inclusivo-para-que-puedan-disfrutarlo-los-aficionados-con-discapacidad-1024x573.jpeg"); /* <-- Aquí pones la ruta/nombre de tu imagen */
+    background-size: cover;
+    background-position: center;
+    opacity: 0.35;
+    z-index: 0;
+}
+/* Cajita del saludo en negro */
+.saludo {
+    background-color: rgba(12, 12, 16, 0.88) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Textos dentro de la cajita en blanco */
+.saludo,
+.saludo .saludo-texto,
+.saludo .saludo-sub,
+.saludo p {
+    color: #ffffff !important;
+}
